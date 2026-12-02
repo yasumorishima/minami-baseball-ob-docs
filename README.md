@@ -275,7 +275,7 @@ Supabase `history_matches` テーブルに<!--stat:senseki-->686<!--/stat-->試�
 
 会員専用ページを 6 サブページに分離 (4 カテゴリ + ゴルフコンペ + 登録メンバー)。 PDF添付・年度別グルーピング・役員テーブル編集・ゴルフコンペ歴代結果を統合。
 
-- **6 sub-pages**: `/members-only/{sokai,shien,kaikei,yakuin,golf,members}` — 4 categories (OB会総会 / 野球部支援 / 会計関係 / OB会役員) + ゴルフコンペ + 登録メンバー (期別一覧)
+- **6 sub-pages**: `/members-only/{sokai,kaikei,yakuin,renraku,golf,members}` — 4 categories (OB会総会 / 会計関係 / OB会役員 / 連絡事項＝連盟などからの連絡と、個人情報を含む資料の保管) + ゴルフコンペ + 登録メンバー (期別一覧)
 - **File attachments**: Upload to private `members-docs` bucket, download via signed URLs (5-min expiry)
 - **Fiscal year grouping**: OB会総会 and 会計関係 auto-group by Japanese fiscal year (April start) with wareki labels
 - **Officer table**: OB会役員 category renders as editable role/name/class table
@@ -492,9 +492,9 @@ Auth (5 pages)
   /bookmarks               Saved articles
   /members-only            Hub: 6 sub-page navigation
   /members-only/sokai      OB会総会 posts (fiscal year grouping)
-  /members-only/shien      野球部支援 posts
   /members-only/kaikei     会計関係 posts (fiscal year grouping)
   /members-only/yakuin     OB会役員 posts (editable role table)
+  /members-only/renraku    連絡事項 posts (連盟などからの連絡・個人情報を含む資料)
   /members-only/golf       Golf competition history (30 results + score PDFs)
   /members-only/members    登録メンバー (期別一覧)
 
