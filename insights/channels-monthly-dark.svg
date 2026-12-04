@@ -50,9 +50,9 @@
 <text x="661.0" y="199.4" font-size="14" text-anchor="middle" fill="#0d1117">59%</text>
 <rect x="619.9" y="113.0" width="82.3" height="9.0" fill="#c98500"><title>2026-11 リンク経由: 5%</title></rect>
 <text x="793.7" y="384" font-size="14" text-anchor="middle" fill="#9198a1">12月</text>
-<rect x="752.5" y="216.2" width="82.3" height="138.8" fill="#3987e5" opacity="0.55"><title>2026-12 直接アクセス: 58%</title></rect>
-<text x="793.7" y="290.6" font-size="14" text-anchor="middle" fill="#0d1117">58%</text>
-<rect x="752.5" y="122.4" width="82.3" height="91.8" fill="#d95926" opacity="0.55"><title>2026-12 検索: 38%</title></rect>
-<text x="793.7" y="173.3" font-size="14" text-anchor="middle" fill="#0d1117">38%</text>
-<rect x="752.5" y="113.0" width="82.3" height="7.4" fill="#c98500" opacity="0.55"><title>2026-12 リンク経由: 4%</title></rect>
+<rect x="752.5" y="210.6" width="82.3" height="144.4" fill="#3987e5" opacity="0.55"><title>2026-12 直接アクセス: 60%</title></rect>
+<text x="793.7" y="287.8" font-size="14" text-anchor="middle" fill="#0d1117">60%</text>
+<rect x="752.5" y="121.1" width="82.3" height="87.5" fill="#d95926" opacity="0.55"><title>2026-12 検索: 37%</title></rect>
+<text x="793.7" y="169.9" font-size="14" text-anchor="middle" fill="#0d1117">37%</text>
+<rect x="752.5" y="113.0" width="82.3" height="6.1" fill="#c98500" opacity="0.55"><title>2026-12 リンク経由: 3%</title></rect>
 </svg>
