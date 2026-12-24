@@ -400,7 +400,7 @@ All workflows use **minimal `permissions`** (principle of least privilege).
 
 | Script | Purpose |
 |--------|---------|
-| `gas-member-form/` | Member signup form → Vercel proxy `/api/gas-proxy/dispatch` → PR auto-creation (HMAC `WEBHOOK_SECRET`, no PAT in GAS) |
+| `gas-member-form/` | Member signup form → Vercel proxy `/api/gas-proxy/dispatch` → PR auto-creation (HMAC `WEBHOOK_SECRET`, no PAT in GAS). If sending fails temporarily it retries up to 3 times, then emails the admin the applicant's details; a failure to write the log sheet does not stop the email (2026-12-24) |
 | `gas-issue-form/` | *Legacy.* Replaced by in-app `/feedback` page; Google Form not publicly linked. Operational via Vercel proxy `/api/gas-proxy/issue` + `/api/gas-proxy/upload-image` for backward compatibility |
 
 ---
