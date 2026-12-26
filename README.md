@@ -445,7 +445,6 @@ All workflows use **minimal `permissions`** (principle of least privilege).
 - Dark mode with team color accent (maroon `#7b2234` / dark rose `#d08090`)
 - `aria-label` on result badges (Win/Loss/Draw)
 - Venue search with live map preview (confirm location before saving)
-- PWA install prompt (iOS Safari guide + Android native)
 - Page transition progress bar
 - Error boundaries with custom pixel art mascot
 - Breadcrumbs on all detail pages
