@@ -461,6 +461,7 @@ All workflows use **minimal `permissions`** (principle of least privilege).
 - アクセス解析はオプトアウト方式（同意ポップアップ廃止・GA4 は既定で計測・プライバシー / 設定ページから停止可能）
 - 公開アクセス解析ページ `/insights`（GA4 Data API・日別 PV / 人気ページ / 参照元 / 端末）
 - 現役部員向けの公開ページ `/data-lab`「野球データラボ」（野球×データサイエンスの教材。一覧 → 教材ごとのページ。Driveline OpenBiomechanics のモーションキャプチャデータ〔図・骨格動画は CC BY-NC-SA 4.0 で出典表示〕と、pybaseball で MLB の Statcast を取り出す手順〔Colab で動くコード・大谷翔平の 2024 年の打球のグラフ〕）
+- 公開ページ `/school-3d`「南高の3D模型」（校舎・グラウンド・野球場を three.js で表示。ボタンを押すまで 3D は読み込まない。3D都市モデル PLATEAU・国土地理院・OpenStreetMap〔ODbL〕のデータを加工）
 - 公開ページ `/reports`「活動報告」（交流会などの行事のご報告。お知らせのうち「報告」の印が付いたものだけを並べる・フッターの「活動」から入る）
 
 ---
@@ -471,6 +472,7 @@ All workflows use **minimal `permissions`** (principle of least privilege).
 Public (19 pages)
   /                        Top page (hero + photo grid + news + schedule + results)
   /about                   About the OB association
+  /school-3d               Interactive 3D model of the school (loaded on demand)
   /masters                 Masters Koshien info hub
   /results                 Game results (filter: masters/practice/other)
   /results/[id]            Game detail (photos, videos, inline edit)
