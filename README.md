@@ -134,13 +134,13 @@
 <!-- stats-start (auto-updated by GitHub Actions) -->
 | Metric | Count |
 |--------|-------|
-| TypeScript/TSX files | <!--stat:ts_files-->169<!--/stat--> |
-| Lines of code | <!--stat:loc-->~23300<!--/stat--> |
-| Page routes | <!--stat:pages-->47<!--/stat--> |
+| TypeScript/TSX files | <!--stat:ts_files-->180<!--/stat--> |
+| Lines of code | <!--stat:loc-->~24500<!--/stat--> |
+| Page routes | <!--stat:pages-->50<!--/stat--> |
 | API routes | <!--stat:apis-->14<!--/stat--> |
-| Reusable components | <!--stat:components-->59<!--/stat--> |
+| Reusable components | <!--stat:components-->65<!--/stat--> |
 | DB tables (+ history) | <!--stat:tables_main-->17<!--/stat--> + <!--stat:tables_hist-->6<!--/stat--> |
-| DB migrations | <!--stat:migrations-->52<!--/stat--> |
+| DB migrations | <!--stat:migrations-->55<!--/stat--> |
 | GitHub Actions workflows | <!--stat:workflows-->4<!--/stat--> |
 | Historical game records | <!--stat:senseki-->686<!--/stat--> (1955-2026) |
 <!-- stats-end -->
