@@ -216,7 +216,7 @@ Open-Meteo API（無料）を使った球場別天気予報。予定との連動
 - **11 venues** on the weather page (the master `lib/venues.ts` holds 13 with lat/lon coordinates; the other 2 are used only when an event is held there)
 - **Schedule integration**: Weather badge on schedule list, full weather section on schedule detail
 - **`/weather` page**: All venues at a glance, expandable cards with 3-day forecast + hourly breakdown
-- **グラウンドの広さ（推定）**: 天気・試合詳細・試合結果の地図の下に、球場の左翼・中堅・右翼までの距離を、航空写真（国土交通省 Project PLATEAU・国土地理院）に線を引いて見せる。本塁が下・中堅が上になるよう回し、どの球場も同じ縮尺。測った値は「約◯m」、公表値が見つかった球場には出典つきで並べる（推定との差は 3m 以内）。測れない会場は何も出さない。公開ページ `/ballparks`「野球場一覧」で 12 球場を見くらべられる。一覧に無い球場も、測ってあれば予定・試合結果に入れたときに図が出る
+- **グラウンドの広さ（推定）**: 天気・試合詳細・試合結果の地図の下に、球場の左翼・中堅・右翼までの距離を、航空写真（国土交通省 Project PLATEAU・国土地理院）に線を引いて見せる。本塁が下・中堅が上になるよう回し、どの球場も同じ縮尺。測った値は「約◯m」、公表値が見つかった球場には出典つきで並べる（推定との差は 3m 以内）。保土ヶ谷公園の軟式野球場は A 面・B 面を別々に出し、外野がつながっていて途中にフェンスが無いので、中堅・左中間・右中間は向こう側のフェンスまで測る。測れない会場は何も出さない。公開ページ `/ballparks`「野球場一覧」で 12 球場を見くらべられる。一覧に無い球場も、測ってあれば予定・試合結果に入れたときに図が出る
 - **Color-coded icons**: Weather group-specific colors (sun=amber, cloud=gray, rain=blue, snow=sky, thunder=yellow) with CSS variables for automatic light/dark mode switching
 - **Precipitation icons follow mainstream weather app conventions**: hidden when probability < 20% (matches NHK / tenki.jp / iPhone Weather), ☔ at 20% and above, ❄️ for snow (WMO codes 71-77, 85-86), ⚡ for thunder (95-99)
 - **雨アイコン 4 段階**: 単一 rain icon を 小雨 (2 短いしずく) / 中雨 (3 標準しずく = 旧と同じ) / 大雨 (4 太く長いしずく) / 暴風雨 (斜めしずく + 風流線) に分割。 mm prop 優先 + WMO code fallback で判定。 daily 閾値 = JMA 注意報 30/警報 80 mm/日 + 5 mm/日 で小→中、 hourly 閾値 = JMA 雨の強さ 目安 1/5/15 mm/時。 「降水 60%」 が同じ確率でも 1mm と 50mm でアイコンが変わる
@@ -253,7 +253,7 @@ Supabase `history_matches` テーブルに<!--stat:senseki-->686<!--/stat-->試�
 - **9 editor pages** (4 groups: 試合関連 / 大会・行事 / OB会情報 / 会費・設定): Results, Schedule, Announcements, Media, Masters, History, Dues, Members Posts, Golf
 - **Inline editing**: Edit content directly on detail pages including historical game records (no page transition)
 - **Update tracking**: All tables have `updated_by` (auto-set by DB trigger via `auth.uid()`), displayed on detail pages as "✏️ XX期 名前 · 日付"
-- **Venue maps**: Google Maps Embed API (place mode) on schedule/results detail pages, with Google Maps / Apple Maps navigation buttons. Resolution priority: row-level `venue_map_query` (manual override) > `lib/venues.ts` master via `matchVenue()` (10 stadiums incl. 南高/潮風/横浜スタジアム/横須賀/相模原/平塚/南足柄/大和引地台/等々力/新杉田) > raw `venue` text. Master is the primary source so admins don't need to fill `venue_map_query` for known venues, and alias matching auto-resolves variants (e.g. 南高ホール / 南高グラウンド → 横浜市立南高等学校)
+- **Venue maps**: Google Maps Embed API (place mode) on schedule/results detail pages, with Google Maps / Apple Maps navigation buttons. Resolution priority: row-level `venue_map_query` (manual override) > `lib/venues.ts` master via `matchVenue()` (13 venues incl. 南高/潮風/横浜スタジアム/横須賀/相模原/平塚/南足柄/大和引地台/等々力/保土ヶ谷/俣野/新杉田/清水ヶ丘) > raw `venue` text. Master is the primary source so admins don't need to fill `venue_map_query` for known venues, and alias matching auto-resolves variants (e.g. 南高ホール / 南高グラウンド → 横浜市立南高等学校)
 - **Inline photo upload**: Upload photos from any detail page
 - **Soft delete + 7-day trash**: All content tables including `dues_payments` support soft delete, auto-purge via scheduled GitHub Actions
 - **Change history**: DB triggers auto-save previous versions on UPDATE/DELETE
