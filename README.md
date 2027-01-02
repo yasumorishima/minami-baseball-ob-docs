@@ -73,7 +73,7 @@
 | CI/CD | **GitHub Actions** (private repo = gitleaks (基本は ubuntu-latest 無料枠で push/PR/手動の全履歴 secret scan、 無料枠枯渇で hosted job が起動不能な時は RPi5 self-hosted runner `rpi5-minami`(arm64) に自動 fallback してスキャンが途切れない)。 2026-05-30 RPi5 self-hosted runner を全廃し check-current-team / purge-deleted-photos は public-cron へ移行 (keep-alive は従来から public-cron); **2026-05-24 に member-request / sync-roles を [minami-public-cron](https://github.com/yasumorishima/minami-public-cron) へ移行** — private repo の GHA quota 枯渇 + RPi5 SSD outage 二重 block 対策、 GitHub App installation token で private repo に push/PR back。 public-cron = 10 workflows on ubuntu-latest (うち **check-current-team は `disabled_manually`**＝有効化すると PR が二重に立つため実質 9 active): warm-weather / keep-alive / daily-message / update-readme-stats / member-request / sync-roles / health-check / health-check-ack / purge-deleted-photos / check-current-team。 daily-message は public-cron `*/30` polling が primary (self-hosted 版は disabled) + **RPi5 cron `*/30 * * * *` redundant path** で並行稼働、 GHA scheduler 極端遅延時の fallback、 API 冪等性で重複生成なし) |
 | Analytics | **Google Analytics 4**（オプトアウト方式・既定で計測 ON、同意ポップアップなし、プライバシー / 設定の「計測を止める」トグルで停止可）。**公開ダッシュボード `/insights`**（GA4 Data API・日別 PV / 人気ページ〔試合詳細は実名解決〕/ 参照元 / 端末を inline SVG 表示、ISR 1h、cookieless） |
 | Maps | **Google Maps Embed API** (venue maps with navigation links) |
-| Weather | **Open-Meteo API** (free, no API key, 30-min ISR cache + 30-min external cron warm to keep all 10 venues fresh for the first morning visitor) |
+| Weather | **Open-Meteo API** (free, no API key, 30-min ISR cache + 30-min external cron warm to keep all 11 venues fresh for the first morning visitor) |
 | Testing | **Playwright** (e2e: skeleton/navigation/weather/screenshot) |
 | GitHub integration | **GitHub App `minami-baseball-ob-bot`** (Installation token via `@octokit/auth-app`, PAT-less) |
 | External | **Google Apps Script** (Member form dispatch + feedback Gmail notification) |
@@ -213,10 +213,10 @@ OBメンバーがGitHub不要でフィードバックを送信できる仕組み
 
 Open-Meteo API（無料）を使った球場別天気予報。予定との連動で試合当日の天気をすぐ確認できる。
 
-- **10 venues** with lat/lon coordinates (`lib/venues.ts`)
+- **11 venues** on the weather page (the master `lib/venues.ts` holds 13 with lat/lon coordinates; the other 2 are used only when an event is held there)
 - **Schedule integration**: Weather badge on schedule list, full weather section on schedule detail
 - **`/weather` page**: All venues at a glance, expandable cards with 3-day forecast + hourly breakdown
-- **グラウンドの広さ（推定）**: 天気・試合詳細・試合結果の地図の下に、球場の左翼・中堅・右翼までの距離を、航空写真（国土交通省 Project PLATEAU・国土地理院）に線を引いて見せる。本塁が下・中堅が上になるよう回し、どの球場も同じ縮尺。測った値は「約◯m」、公表値が見つかった球場には出典つきで並べる（推定との差は 3m 以内）。測れない会場は何も出さない。公開ページ `/ballparks`「野球場一覧」で12 球場を見くらべられる
+- **グラウンドの広さ（推定）**: 天気・試合詳細・試合結果の地図の下に、球場の左翼・中堅・右翼までの距離を、航空写真（国土交通省 Project PLATEAU・国土地理院）に線を引いて見せる。本塁が下・中堅が上になるよう回し、どの球場も同じ縮尺。測った値は「約◯m」、公表値が見つかった球場には出典つきで並べる（推定との差は 3m 以内）。測れない会場は何も出さない。公開ページ `/ballparks`「野球場一覧」で 12 球場を見くらべられる。一覧に無い球場も、測ってあれば予定・試合結果に入れたときに図が出る
 - **Color-coded icons**: Weather group-specific colors (sun=amber, cloud=gray, rain=blue, snow=sky, thunder=yellow) with CSS variables for automatic light/dark mode switching
 - **Precipitation icons follow mainstream weather app conventions**: hidden when probability < 20% (matches NHK / tenki.jp / iPhone Weather), ☔ at 20% and above, ❄️ for snow (WMO codes 71-77, 85-86), ⚡ for thunder (95-99)
 - **雨アイコン 4 段階**: 単一 rain icon を 小雨 (2 短いしずく) / 中雨 (3 標準しずく = 旧と同じ) / 大雨 (4 太く長いしずく) / 暴風雨 (斜めしずく + 風流線) に分割。 mm prop 優先 + WMO code fallback で判定。 daily 閾値 = JMA 注意報 30/警報 80 mm/日 + 5 mm/日 で小→中、 hourly 閾値 = JMA 雨の強さ 目安 1/5/15 mm/時。 「降水 60%」 が同じ確率でも 1mm と 50mm でアイコンが変わる
@@ -471,7 +471,7 @@ All workflows use **minimal `permissions`** (principle of least privilege).
 ## Page Structure
 
 ```
-Public (19 pages)
+Public (21 pages)
   /                        Top page (hero + photo grid + news + schedule + results)
   /about                   About the OB association
   /school-3d               Interactive 3D model of the school (loaded on demand)
@@ -489,6 +489,9 @@ Public (19 pages)
   /weather                 Venue weather forecast (11 venues, 3-day + hourly)
   /data-lab                野球データラボ: data-science materials for current players (topic list)
   /data-lab/[slug]         One topic per page (Driveline OpenBiomechanics, pybaseball)
+  /ballparks               Ballpark dimensions compared on aerial photos
+  /reports                 Activity reports
+  /privacy                 Privacy policy
   /feedback                Bug report / feedback form (Google login required)
 
 Auth (5 pages)
