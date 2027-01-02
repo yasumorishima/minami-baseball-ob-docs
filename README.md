@@ -216,7 +216,7 @@ Open-Meteo API（無料）を使った球場別天気予報。予定との連動
 - **10 venues** with lat/lon coordinates (`lib/venues.ts`)
 - **Schedule integration**: Weather badge on schedule list, full weather section on schedule detail
 - **`/weather` page**: All venues at a glance, expandable cards with 3-day forecast + hourly breakdown
-- **グラウンドの広さ（推定）**: 天気・試合詳細・試合結果の地図の下に、球場の左翼・中堅・右翼までの距離を、航空写真（国土交通省 Project PLATEAU・国土地理院）に線を引いて見せる。本塁が下・中堅が上になるよう回し、どの球場も同じ縮尺。測った値は「約◯m」、公表値が見つかった球場には出典つきで並べる（推定との差は 3m 以内）。測れない会場は何も出さない。公開ページ `/ballparks`「野球場一覧」で全 18 球場を見くらべられる
+- **グラウンドの広さ（推定）**: 天気・試合詳細・試合結果の地図の下に、球場の左翼・中堅・右翼までの距離を、航空写真（国土交通省 Project PLATEAU・国土地理院）に線を引いて見せる。本塁が下・中堅が上になるよう回し、どの球場も同じ縮尺。測った値は「約◯m」、公表値が見つかった球場には出典つきで並べる（推定との差は 3m 以内）。測れない会場は何も出さない。公開ページ `/ballparks`「野球場一覧」で12 球場を見くらべられる
 - **Color-coded icons**: Weather group-specific colors (sun=amber, cloud=gray, rain=blue, snow=sky, thunder=yellow) with CSS variables for automatic light/dark mode switching
 - **Precipitation icons follow mainstream weather app conventions**: hidden when probability < 20% (matches NHK / tenki.jp / iPhone Weather), ☔ at 20% and above, ❄️ for snow (WMO codes 71-77, 85-86), ⚡ for thunder (95-99)
 - **雨アイコン 4 段階**: 単一 rain icon を 小雨 (2 短いしずく) / 中雨 (3 標準しずく = 旧と同じ) / 大雨 (4 太く長いしずく) / 暴風雨 (斜めしずく + 風流線) に分割。 mm prop 優先 + WMO code fallback で判定。 daily 閾値 = JMA 注意報 30/警報 80 mm/日 + 5 mm/日 で小→中、 hourly 閾値 = JMA 雨の強さ 目安 1/5/15 mm/時。 「降水 60%」 が同じ確率でも 1mm と 50mm でアイコンが変わる
